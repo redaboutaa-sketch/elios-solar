@@ -4,13 +4,17 @@
 #   weekly_run.sh            passage réel (systemd : heliostores-seo-weekly.service)
 #   weekly_run.sh --dry-run  essai en lecture seule : aucun fichier écrit, aucun commit, budget réduit
 set -euo pipefail
+# toute erreur est journalisée avec sa ligne (échec muet du 2026-12-14 : aucune trace exploitable)
+trap 'echo "ÉCHEC ligne $LINENO : $BASH_COMMAND (code $?)" >&2' ERR
 export HOME="${HOME:-/root}"
 export PATH="/root/.local/bin:/usr/local/bin:/usr/bin:/bin"
 REPO=/opt/pergola
 WT=/root/worktrees/pergola-seo-auto
 LIB=/usr/local/lib/heliostores-seo
 STATE_DIR="${STATE_DIRECTORY:-/var/lib/heliostores-seo}"
-BASE=feat/heliostores
+# Base = le commit réellement en production (étiquette de l'image du conteneur), jamais une branche supposée à jour ;
+# la PR vise la branche distante dont la pointe est ce commit (sinon main).
+PROD_CONTAINER="${SEO_PROD_CONTAINER:-heliostores-prod-app}"
 GH_REPO=redaboutaa-sketch/elios-solar
 BUDGET="${SEO_MAX_BUDGET_USD:-8}"       # plafond de dépense par passage (option --max-budget-usd)
 MODEL="${SEO_MODEL:-sonnet}"            # alias documenté par `claude --help`
@@ -39,9 +43,14 @@ ls -1 "$STATE_DIR/gsc/"*.json 2>/dev/null | tail -2 | xargs -r cp -t "$STATE_DIR
 
 git -C "$REPO" fetch -q origin --prune
 OPEN=$(gh pr list -R "$GH_REPO" --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("seo/"))][0].headRefName // ""')
-if [ -n "$OPEN" ]; then MODE=reprise; BRANCH="$OPEN"; START="origin/$OPEN"; else MODE=nouveau; BRANCH="seo/auto-$(date +%F)"; START="origin/$BASE"; fi
+PROD_TAG=$(docker inspect "$PROD_CONTAINER" --format '{{.Config.Image}}' 2>/dev/null | sed 's/.*://')
+PROD_SHA=$(git -C "$REPO" rev-parse --verify -q "${PROD_TAG:-none}^{commit}" || true)
+[ -n "$PROD_SHA" ] || { echo "PRÉREQUIS MANQUANT : commit de production introuvable (conteneur $PROD_CONTAINER, étiquette ${PROD_TAG:-absente})"; exit 2; }
+BASE=$(git -C "$REPO" for-each-ref --format='%(objectname) %(refname:lstrip=3)' refs/remotes/origin | awk -v s="$PROD_SHA" '$1==s && $2!="HEAD"{print $2; exit}')
+BASE="${BASE:-main}"
+if [ -n "$OPEN" ]; then MODE=reprise; BRANCH="$OPEN"; START="origin/$OPEN"; else MODE=nouveau; BRANCH="seo/auto-$(date +%F)"; START="$PROD_SHA"; fi
 DOM=$(date +%-d); MONTHLY=0; [ "$DOM" -le 7 ] && MONTHLY=1   # premier lundi du mois
-echo "$(date '+%F %T') passage hebdomadaire : mode=$MODE branche=$BRANCH mensuel=$MONTHLY essai=$DRY budget=${BUDGET}USD modèle=$MODEL"
+echo "$(date '+%F %T') passage hebdomadaire : production=${PROD_SHA:0:7} base=$BASE mode=$MODE branche=$BRANCH mensuel=$MONTHLY essai=$DRY budget=${BUDGET}USD modèle=$MODEL"
 
 # worktree dédié, recréé à chaque passage (détaché : n'entre pas en conflit avec une branche extraite ailleurs)
 if git -C "$REPO" worktree list --porcelain | grep -qx "worktree $WT"; then git -C "$REPO" worktree remove --force "$WT"; fi
@@ -53,7 +62,7 @@ pnpm install --frozen-lockfile --offline >/dev/null
 pnpm -s db:generate >/dev/null
 npx next typegen >/dev/null
 
-PROMPT=$(sed -e "s|{{STATE_DIR}}|$STATE_DIR|g" -e "s|{{MODE}}|$MODE|g" -e "s|{{BRANCH}}|$BRANCH|g" -e "s|{{MONTHLY}}|$MONTHLY|g" "$LIB/weekly-prompt.md")
+PROMPT=$(sed -e "s|{{BASE}}|$BASE|g" -e "s|{{PROD_SHA}}|$PROD_SHA|g" -e "s|{{STATE_DIR}}|$STATE_DIR|g" -e "s|{{MODE}}|$MODE|g" -e "s|{{BRANCH}}|$BRANCH|g" -e "s|{{MONTHLY}}|$MONTHLY|g" "$LIB/weekly-prompt.md")
 PROMPT="$PROMPT
 
 ---
