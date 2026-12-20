@@ -39,3 +39,41 @@ describe("instantané Visibilité SEO / GEO", () => {
     expect(snapshotAgeDays("pas une date")).toBeNull();
   });
 });
+
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { VisibilitySnapshotView } from "@/components/admin/visibility-snapshot";
+
+describe("écran Visibilité SEO / GEO (rendu sans session)", () => {
+  const full = {
+    ...minimal,
+    search_console: {
+      source: "API Search Console",
+      periodes: {
+        "28j": { debut: "2026-11-20", fin: "2026-12-17", total: { clicks: 5, impressions: 297, ctr: 0.0168, position: 37.4 }, marque: { requetes: 2, clics: 2, impressions: 30 }, hors_marque: { requetes: 3, clics: 0, impressions: 50 }, requetes: [{ cle: "store screen", clics: 0, impressions: 9, position: 35.8 }] },
+      },
+    },
+    audit: { source: "OpenSEO", date: "2026-12-20T20:27:51Z", pages: 78, problemes: [{ issueType: "thin-content", title: "Thin content", severity: "warning", count: 2, exemples: ["/contact"] }] },
+    indexation: { mesure: null, urls_sitemap: 37, indexees: null, sitemap: { chemin: null } },
+  };
+  it("affiche les données mesurées, « non disponible » pour les absentes, jamais de clé", () => {
+    const r = parseVisibilitySnapshot(JSON.stringify(full));
+    expect(r.status).toBe("ok");
+    if (r.status !== "ok") return;
+    const html = renderToStaticMarkup(createElement(VisibilitySnapshotView, { s: r.data }));
+    expect(html).toContain("visibility-gsc");
+    expect(html).toContain("297");
+    expect(html).toContain("Contenu mince");
+    expect(html).toContain("non mesuré");
+    expect(html).toContain("ssh -N -L 3093");
+    expect(html).toMatch(/non disponible<\/span> sur <!-- -->37|non disponible.*sur.*37/);
+    expect(html).not.toContain("oseo_");
+  });
+  it("Search Console absente : message explicite, pas de zéro", () => {
+    const r = parseVisibilitySnapshot(JSON.stringify(minimal));
+    if (r.status !== "ok") throw new Error("instantané minimal refusé");
+    const html = renderToStaticMarkup(createElement(VisibilitySnapshotView, { s: r.data }));
+    expect(html).toContain("Données Search Console non disponibles");
+    expect(html).toContain("Aucun audit disponible");
+  });
+});
