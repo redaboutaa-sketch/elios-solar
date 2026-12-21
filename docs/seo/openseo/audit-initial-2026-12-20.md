@@ -56,7 +56,7 @@ propriétaire. « Corrigé » = déployé par cette mission (preuves : [correcti
 | A7 | Descriptions > 160 caractères | 163–183 car. | `/moustiquaires`, `/moustiquaires/moskiup`, `/moustiquaires/moskislide`, `/confidentialite` | troncature de l'extrait | à la prochaine synchronisation du catalogue (B13) | P3 |
 | A8 | Pages 404 : deux balises robots (`noindex` ajoutée par Next.js + `index, follow` héritée de la mise en page) | HTML de `/page-inexistante`, `/realisations` | 404 | nul : statut HTTP 404 et règle la plus restrictive appliquée par Google | aucune action ; à reprendre avec une évolution de la mise en page | P3 |
 | A9 | `http://www` → `https://www` → apex : deux redirections | `curl` | www | marginal | Traefik partagé : non modifié (B14) | P3 |
-| A10 | JSON-LD `Organization` : `legalName` « THYSENS » et code postal 59650 | HTML de `/` | `/` | cohérent avec `/confidentialite` et `/contact` (qui les affichent), mais la dénomination a été retirée des mentions légales le 2026-11-19 à la demande du propriétaire | **question au propriétaire** : conserver ou retirer `legalName` ; aucune modification sans réponse | P3, décision |
+| A10 | JSON-LD `Organization` : `name` HELIOSTORES (marque), `legalName` THYSENS (entité juridique) | HTML de `/` | `/` | conforme : **confirmé par le propriétaire le 2026-12-21** (THYSENS exploite juridiquement HELIOSTORES ; le retrait du nom des mentions légales le 2026-11-19 n'est pas un changement d'entité). THYSENS figure dans `/cgv` et `/confidentialite`, pas dans `/mentions-legales` ni `/contact` | `legalName` conservé (déjà testé) ; brouillon non appliqué pour nommer l'éditeur dans les mentions légales (`private/legal-2026-12-21/apply.sql`), en attente de validation | P2, décision |
 
 ## Contrôles conformes
 
