@@ -15,10 +15,10 @@ export const catalog = defineMessages(
       MOUSTIQUAIRES: { singular: "Moustiquaire", intro: "Moustiquaires plissées, enroulables, coulissantes ou fixes pour portes et fenêtres." },
     },
     meta: {
-      PERGOLAS: { title: "Pergolas bioclimatiques et pergolas à toiture en toile", description: "Pergolas à lames orientables HelioSky et HelioMax, pergola à toiture en toile HelioLux : autoportantes ou adossées, prix TTC calculé selon vos dimensions." },
-      SCREENS: { title: "Stores screens extérieurs sur mesure et screens de toiture", description: "Store screen HelioScreen sur mesure pour baies et façades, toile tendue par coulisses zip, et HelioRoof pour vérandas et verrières. Demandez votre devis." },
-      STORES_BANNES: { title: "Stores bannes sur mesure : coffre, semi-coffre ou sans coffre", description: "Stores bannes sur mesure HelioSun (coffre), HelioShade (semi-coffre), HelioPro (sans coffre) et HelioSquare, manuels ou motorisés : configurez votre store." },
-      MOUSTIQUAIRES: { title: "Moustiquaires plissées sur mesure pour portes-fenêtres", description: "Moustiquaires plissées sur mesure pour portes-fenêtres et baies, un ou deux vantaux, sur étude et devis ; modèles enroulables, coulissants et fixes en préparation." },
+      PERGOLAS: { title: "Pergolas bioclimatiques et à toiture en toile", description: "Pergolas à lames orientables HelioSky et HelioMax, pergola à toiture en toile HelioLux : autoportantes ou adossées, prix TTC calculé selon vos dimensions." },
+      SCREENS: { title: "Stores screens extérieurs et screens de toiture", description: "Store screen HelioScreen sur mesure pour baies et façades, toile tendue par coulisses zip, et HelioRoof pour vérandas et verrières. Demandez votre devis." },
+      STORES_BANNES: { title: "Stores bannes sur mesure avec ou sans coffre", description: "Stores bannes sur mesure HelioSun (coffre), HelioShade (semi-coffre), HelioPro (sans coffre) et HelioSquare, manuels ou motorisés : configurez votre store." },
+      MOUSTIQUAIRES: { title: "Moustiquaires plissées sur mesure", description: "Moustiquaires plissées sur mesure pour portes-fenêtres et baies, un ou deux vantaux, sur étude et devis ; enroulables, coulissantes et fixes en préparation." },
     },
     natures: { PHOTO: "Photographie", RENDER: "Rendu", ILLUSTRATION: "Schéma", VIDEO: "Vidéo", DOCUMENT: "Document" },
     collection: {
