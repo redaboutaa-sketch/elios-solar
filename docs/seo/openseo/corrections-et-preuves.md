@@ -11,7 +11,7 @@ l'écran d'administration dans un composant testé : aucun changement de comport
 | `/rappel` en `noindex, follow` | `<meta name="robots" content="index, follow">` | `<meta name="robots" content="noindex, follow">` ; rendu visuel identique (captures desktop et mobile) |
 | Écran `/admin/visibilite` + instantané | — | 307 vers la connexion sans session ; `X-Robots-Tag: noindex, nofollow` ; instantané monté en lecture seule (`touch` refusé : « Read-only file system ») ; rendu vérifié par test unitaire et aperçu local |
 | Minuterie `heliostores-seo-visibility` | — | installée, premier passage : « 7 connecteurs, audit=oui, search_console=oui, erreurs=[] » |
-| Passage hebdomadaire | base `feat/heliostores` (périmée) ; échec muet le 2026-12-14 | base = commit de l'image en production ; trappe d'erreur avec numéro de ligne. Étapes avant l'agent reproduites sans erreur le 2026-12-20 : cause du 14/12 non établie, prochaine exécution 2026-12-21 08:30 |
+| Passage hebdomadaire | base `feat/heliostores` (périmée) ; échec muet le 2026-12-14 | base = commit de l'image en production ; trappe d'erreur avec numéro de ligne. Cause trouvée le 2026-12-21 grâce à cette trappe (« ÉCHEC ligne 85 ») : `$([ "$DRY" = 1 ] && echo -essai)` renvoie 1 hors essai et `set -e` arrête le script avant l'agent (aucune dépense). Corrigé (branche `fix/seo-weekly-run`), ainsi que la base après fusion (branche qui contient le commit de production) et la reprise limitée aux PR `seo/auto-*` |
 
 ## Absence de régression
 

@@ -42,11 +42,17 @@ mkdir -p "$STATE_DIR/entree/gsc"
 ls -1 "$STATE_DIR/gsc/"*.json 2>/dev/null | tail -2 | xargs -r cp -t "$STATE_DIR/entree/gsc/"
 
 git -C "$REPO" fetch -q origin --prune
-OPEN=$(gh pr list -R "$GH_REPO" --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("seo/"))][0].headRefName // ""')
+OPEN=$(gh pr list -R "$GH_REPO" --state open --json headRefName --jq '[.[] | select(.headRefName | startswith("seo/auto-"))][0].headRefName // ""')
 PROD_TAG=$(docker inspect "$PROD_CONTAINER" --format '{{.Config.Image}}' 2>/dev/null | sed 's/.*://')
 PROD_SHA=$(git -C "$REPO" rev-parse --verify -q "${PROD_TAG:-none}^{commit}" || true)
 [ -n "$PROD_SHA" ] || { echo "PRÉREQUIS MANQUANT : commit de production introuvable (conteneur $PROD_CONTAINER, étiquette ${PROD_TAG:-absente})"; exit 2; }
 BASE=$(git -C "$REPO" for-each-ref --format='%(objectname) %(refname:lstrip=3)' refs/remotes/origin | awk -v s="$PROD_SHA" '$1==s && $2!="HEAD"{print $2; exit}')
+# sinon : la branche (hors seo/*) qui contient ce commit avec le moins de commits au-delà (ex. après fusion d'une PR)
+if [ -z "$BASE" ]; then
+  BASE=$(git -C "$REPO" for-each-ref --contains "$PROD_SHA" --format='%(refname:lstrip=3)' refs/remotes/origin \
+    | grep -v -e '^HEAD$' -e '^seo/' | while read -r b; do echo "$(git -C "$REPO" rev-list --count "$PROD_SHA..origin/$b") $b"; done \
+    | sort -n | head -1 | cut -d' ' -f2- || true)
+fi
 BASE="${BASE:-main}"
 if [ -n "$OPEN" ]; then MODE=reprise; BRANCH="$OPEN"; START="origin/$OPEN"; else MODE=nouveau; BRANCH="seo/auto-$(date +%F)"; START="$PROD_SHA"; fi
 DOM=$(date +%-d); MONTHLY=0; [ "$DOM" -le 7 ] && MONTHLY=1   # premier lundi du mois
@@ -82,7 +88,9 @@ else
 fi
 
 find "$STATE_DIR/weekly" -name "*.json" -mtime +370 -delete
-OUT="$STATE_DIR/weekly/$STAMP$([ "$DRY" = 1 ] && echo -essai).json"
+# (sans `&&` dans $(...) : hors essai il renvoyait 1 et `set -e` arrêtait le script, échecs des 14 et 21/12)
+SUFFIX=""; if [ "$DRY" = 1 ]; then SUFFIX=-essai; fi
+OUT="$STATE_DIR/weekly/$STAMP$SUFFIX.json"
 set +e
 timeout "$MAX_SECONDS" claude -p "$PROMPT" --model "$MODEL" --permission-mode dontAsk \
   --allowedTools "${ALLOWED[@]}" --disallowedTools "${DENY[@]}" \
