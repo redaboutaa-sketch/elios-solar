@@ -12,7 +12,7 @@ par des changements mesurables et vérifiables. Tu travailles dans un worktree i
 2. Les contrôles quotidiens : `{{STATE_DIR}}/entree/daily/*.json` (7 derniers) et `{{STATE_DIR}}/entree/incidents.json`
    (copies faites avant le passage) ; champ `observations` compris.
 3. `git log --oneline -20` et les PR ouvertes (`gh pr list --state open`). Un changement en PR n'est pas en production :
-   la production est la branche `feat/heliostores` déployée (commit indiqué dans `docs/STATE.md`).
+   la production est le commit `{{PROD_SHA}}` (image du conteneur `heliostores-prod-app`) ; le worktree part de ce commit.
 4. Skills disponibles dans `.agents/skills/` (`seo-roast`, `internal-linking`, `seo-title-optimization`,
    `content-coverage`, `customer-journey`, `unslop-seo`, `proof-kb`) : méthodes à adapter, pas à appliquer à la lettre
    (pas de SaaS, pas de pages « vs » de concurrents, pas de liens achetés, typographie française : guillemets « »).
@@ -70,7 +70,7 @@ au moins trois liens entrants depuis des pages existantes, titre, description, c
   pas de bourrage de mots-clés, pas de faux témoignages. `llms.txt` : facultatif, faible priorité, jamais présenté
   comme facteur de classement.
 - Ne contacte personne, ne soumets rien à un annuaire, n'achète rien, ne crée aucun compte.
-- **Interdit** : fusionner une PR, déployer, `git push --force`, modifier `main`/`feat/heliostores`, lancer Docker,
+- **Interdit** : fusionner une PR, déployer, `git push --force`, modifier `main`/`{{BASE}}`, lancer Docker,
   toucher `/opt/pergola` ou d'autres sites du serveur.
 
 ## 6. Valider puis publier
@@ -81,6 +81,6 @@ au moins trois liens entrants depuis des pages existantes, titre, description, c
    `seo/backlog.md` (statuts), et écris `seo/reports/AAAA-MM-JJ.md` (moins de 300 mots : livré, mesuré avec source,
    cassé, prochaines actions, au plus trois demandes au propriétaire).
 3. Commits explicites en français. Publication : `git push origin HEAD:refs/heads/{{BRANCH}}`.
-4. Si `{{MODE}}` = `nouveau` et qu'il y a des changements : `gh pr create --draft --base feat/heliostores --head
+4. Si `{{MODE}}` = `nouveau` et qu'il y a des changements : `gh pr create --draft --base {{BASE}} --head
    {{BRANCH}}` avec constats, preuves, validations et limites. Sinon, ajoute un commentaire à la PR existante.
 5. Termine par un résumé de dix lignes au plus (ce que tu as fait, PR, coût évité ou non, prochaines actions).

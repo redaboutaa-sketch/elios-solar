@@ -2,7 +2,8 @@
  * Coordonnées commerciales publiques (pied de page, Contact, confirmations, documents, données structurées) :
  * marque HELIOSTORES, localité et e-mail de contact. Décision du propriétaire (2026-10-26) : ni téléphone ni rue en
  * présentation commerciale. L'identité juridique complète (THYSENS, siège, téléphone de l'éditeur) reste réservée
- * aux mentions légales.
+ * aux pages juridiques (CGV, confidentialité) et au champ `legalName` des données structurées. Confirmé par le
+ * propriétaire le 2026-12-21 : THYSENS exploite juridiquement la marque HELIOSTORES (distinction marque / entité).
  * `town` : ville et pays sans code postal (pied de page, à la demande du propriétaire du 2026-11-19).
  */
 export interface ContactSettings { postalCode?: string | null; city?: string | null; countryCode?: string | null; contactEmail?: string | null }

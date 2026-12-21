@@ -4,7 +4,8 @@ import { ContactForm } from "@/components/forms/contact-form";
 import { getT } from "@/i18n/server";
 export async function generateMetadata(): Promise<Metadata> {
   const t = (await getT("forms")).callback;
-  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: "/rappel" } };
+  // Formulaire de rappel : même contenu que /contact (page mince, hors sitemap) → non indexé, liens suivis (audit 2026-12-20).
+  return { title: t.metaTitle, description: t.metaDescription, alternates: { canonical: "/rappel" }, robots: { index: false, follow: true } };
 }
 export default async function Page() {
   const t = (await getT("forms")).callback;

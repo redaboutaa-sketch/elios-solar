@@ -54,6 +54,8 @@ services:
       TZ: Europe/Paris
     volumes:
       - heliostores_prod_uploads:/app/uploads
+      # instantané « Visibilité SEO / GEO » (seo/automation/visibility_snapshot.py), lecture seule, sans secret
+      - /var/lib/heliostores-seo/visibilite:/app/seo-visibility:ro
     ports:
       - "127.0.0.1:${APP_PORT:-3402}:3400"
     depends_on:
@@ -108,6 +110,8 @@ services:
       TZ: Europe/Paris
     volumes:
       - heliostores_prod_uploads:/app/uploads
+      # instantané « Visibilité SEO / GEO » (seo/automation/visibility_snapshot.py), lecture seule, sans secret
+      - /var/lib/heliostores-seo/visibilite:/app/seo-visibility:ro
     depends_on:
       postgres: { condition: service_healthy }
     # sonde rapide ; échoue dès que /tmp/drain existe : Traefik retire le relais du routage avant son arrêt

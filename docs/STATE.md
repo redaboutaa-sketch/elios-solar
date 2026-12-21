@@ -2,7 +2,7 @@
 
 ## Lancement (2026-10-26)
 
-- **Production heliostores.com publique** : pile `heliostores-prod`, image applicative **`b159075`** (2026-11-19 : benchmark marché par niveaux, PR #12 ; auparavant `7ff90a8`, Next.js 16.4.6, PR #11 ; auparavant `8d8917d`, 2026-11-19 : section « Ancienne toile HelioLux… » ; historique : `8a0465b`, 2026-11-02 :
+- **Production heliostores.com publique** : pile `heliostores-prod`, image applicative **`0016f21`** (2026-12-20 : OpenSEO séparé, IndexNow, `/rappel` noindex, écran Visibilité SEO / GEO, PR #15, `docs/seo/openseo/` ; auparavant `e4a73f8`, llms.txt PR #14 ; auparavant `b159075`, 2026-11-19 : benchmark marché par niveaux, PR #12 ; auparavant `7ff90a8`, Next.js 16.4.6, PR #11 ; auparavant `8d8917d`, 2026-11-19 : section « Ancienne toile HelioLux… » ; historique : `8a0465b`, 2026-11-02 :
   dix retours client, catalogue de prix 09.2026 importé et prix affichés pour 7 produits — sections ci-dessous ;
   sauvegarde `db_/media_20261102_102908` avant déploiement ; auparavant `8434cfb`, 2026-10-31 : noms HELIO, logo, chat, configurateur, préparation SELT — section ci-dessous ; auparavant `02d4cce`, 2026-10-27 : carrousel de l'accueil en visualisations générées, WebP/AVIF, cadrage par écran, légende
   « Visualisation » ; mention « visuel du fabricant, non contractuel » retirée des légendes des photos fournisseur —

@@ -1,0 +1,23 @@
+[Unit]
+Description=HELIOSTORES — instantané Visibilité SEO / GEO (Search Console + OpenSEO, lecture seule, sans appel payant)
+Documentation=file:///opt/pergola/docs/seo/openseo/acces-sauvegarde-maintenance.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# root : lit la clé du compte de service (/opt/pergola/private) et la clé MCP OpenSEO (/root/heliostores-openseo-secrets)
+User=root
+Environment=SEO_LIB=/usr/local/lib/heliostores-seo
+Environment=SEO_STATE=/var/lib/heliostores-seo
+# verrou : jamais deux collectes simultanées ; le lundi, lance un audit OpenSEO gratuit (150 pages, sans Lighthouse ni rendu)
+ExecStart=/usr/bin/flock -n /run/heliostores-seo-visibility.lock /usr/bin/python3 -I /usr/local/lib/heliostores-seo/visibility_snapshot.py
+StandardOutput=journal
+SyslogIdentifier=heliostores-seo-visibility
+TimeoutStartSec=15min
+Nice=10
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/heliostores-seo /run
+ProtectHome=read-only
+PrivateTmp=yes

@@ -1,0 +1,10 @@
+[Unit]
+Description=HELIOSTORES — instantané Visibilité SEO / GEO, chaque jour à 07:20 (Europe/Paris)
+
+[Timer]
+OnCalendar=*-*-* 07:20:00 Europe/Paris
+RandomizedDelaySec=5min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
