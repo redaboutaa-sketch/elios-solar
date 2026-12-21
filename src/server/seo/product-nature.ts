@@ -44,11 +44,21 @@ export function productNature(r: NatureRules | null | undefined): string | null 
  * La nature vient en tête (termes recherchés) ; « sur mesure » seulement sans tailles définies ; un modèle sans nature
  * établie garde son seul nom.
  */
+/** Longueur maximale d'un titre de fiche avant le gabarit « — HELIOSTORES » (14 caractères) : 60 au total. */
+export const PRODUCT_TITLE_MAX = 46;
+
 export function productTitle(name: string, r: NatureRules | null | undefined): string {
   const n = productNature(r);
   if (!n) return name;
   const nature = r?.type === "pergola" && r.roof === "louvres" ? "Pergola bioclimatique" : n;
-  return `${nature} ${name}${r?.fixedSizes?.length ? "" : " sur mesure"}`;
+  const base = `${nature} ${name}`;
+  // « sur mesure » n'est ajouté que s'il tient dans la limite : au-delà, Google tronque le titre en résultats.
+  return r?.fixedSizes?.length || `${base} sur mesure`.length > PRODUCT_TITLE_MAX ? base : `${base} sur mesure`;
+}
+
+/** Description de fiche : la description SEO si elle tient en 160 caractères, sinon la description courte publiée. */
+export function productMetaDescription(seo: string | null | undefined, short: string): string {
+  return seo && seo.length <= 160 ? seo : short;
 }
 
 /** Retire d'une description les mentions de prix lorsqu'aucun prix public n'est affiché. */

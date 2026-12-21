@@ -7,6 +7,8 @@
 export const BRAND = {
   name: process.env.NEXT_PUBLIC_BRAND_NAME ?? "HELIOSTORES",
   tagline: "Pergolas, screens, stores bannes et moustiquaires sur mesure",
+  /** Slogan court pour le <title> de l'accueil (marque + slogan ≤ 60 caractères ; les screens sont des stores). */
+  seoTagline: "Pergolas, stores et moustiquaires sur mesure",
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "http://127.0.0.1:3400",
   /** identité juridique du vendeur non validée (mentions légales, CGV, factures) — ne pas passer à false sans validation */
   legalIdentityPending: true,

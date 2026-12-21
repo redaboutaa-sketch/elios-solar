@@ -7,7 +7,7 @@ import { categoryByKey, type CategoryKey } from "@/domain/categories";
 import { getRetiredFamily, getSystemFamily } from "./systems";
 import { publishedMediaFor } from "@/server/media/queries";
 import { publicDocumentsForFamily } from "@/server/documents/queries";
-import { productTitle, quoteSafeDescription } from "@/server/seo/product-nature";
+import { productMetaDescription, productTitle, quoteSafeDescription } from "@/server/seo/product-nature";
 import { DEFAULT_OG_IMAGE, OG_BASE } from "@/server/seo/og";
 
 /** Métadonnées d'une fiche produit (ou de la page d'un modèle retiré, non indexée). */
@@ -17,7 +17,7 @@ export async function productMetadata(category: CategoryKey, slug: string): Prom
     const path = `${categoryByKey(category)!.href}/${f.slug}`;
     // titre dérivé des règles documentées du modèle (les titres saisis en administration, anciens, ne sont plus repris)
     const title = productTitle(f.name, f.rules);
-    const description = quoteSafeDescription(f.seoDescription ?? f.shortDescription, !!f.fromPrice);
+    const description = quoteSafeDescription(productMetaDescription(f.seoDescription, f.shortDescription), !!f.fromPrice);
     const img = (await publishedMediaFor(f.slug)).find((m) => m.nature !== "DOCUMENT" && m.nature !== "VIDEO" && m.role !== "technical" && (m.width ?? 0) >= 600);
     return {
       title,

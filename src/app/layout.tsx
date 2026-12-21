@@ -16,7 +16,7 @@ const indexable = process.env.SITE_INDEXABLE === "true";
 
 const baseMetadata: Metadata = {
   metadataBase: new URL(BRAND.siteUrl),
-  title: { default: `${BRAND.name} — ${BRAND.tagline}`, template: `%s — ${BRAND.name}` },
+  title: { default: `${BRAND.name} — ${BRAND.seoTagline}`, template: `%s — ${BRAND.name}` },
   description: "Pergolas, screens, stores bannes et moustiquaires : choisissez votre modèle, configurez vos dimensions et demandez votre devis.",
   applicationName: BRAND.name,
   openGraph: { siteName: BRAND.name, locale: "fr_FR", type: "website" },
