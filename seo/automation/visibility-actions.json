@@ -1,0 +1,11 @@
+{
+  "mis_a_jour": "2026-12-20",
+  "source": "docs/seo/openseo/audit-initial-2026-12-20.md",
+  "actions": [
+    {"priorite": 1, "action": "Relire et valider les cinq brouillons éditoriaux (aucun n'est publié)", "responsable": "propriétaire", "statut": "à faire", "detail": "docs/seo/openseo/plan-editorial.md ; priorité : moustiquaire plissée sur mesure (34 impressions, position 57 sur 90 jours) et screens extérieurs"},
+    {"priorite": 2, "action": "Ouvrir Bing Webmaster Tools (import gratuit depuis Search Console)", "responsable": "propriétaire", "statut": "à faire", "detail": "aucune donnée Bing aujourd'hui ; IndexNow est déjà prêt"},
+    {"priorite": 3, "action": "Décider d'un budget DataForSEO plafonné pour mesurer volumes et positions FR/BE", "responsable": "propriétaire", "statut": "décision", "detail": "sans budget, volumes et difficultés restent « non mesurés »"},
+    {"priorite": 4, "action": "Bannière cookies = élément LCP mobile (délai de rendu de 2,2 à 2,6 s en laboratoire)", "responsable": "propriétaire", "statut": "proposition", "detail": "touche au consentement et à l'affichage : validation requise avant toute modification"},
+    {"priorite": 5, "action": "Créer un client OAuth Google pour relier Search Console à OpenSEO", "responsable": "propriétaire", "statut": "facultatif", "detail": "le suivi Search Console fonctionne déjà par le compte de service"}
+  ]
+}
