@@ -407,3 +407,6 @@ conversation, un ticket ou le dépôt) : `PAYMENT_PROVIDER=stripe`, `STRIPE_SECR
 `STRIPE_WEBHOOK_SECRET=whsec_…`, `NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_test_…`, `STRIPE_ACCOUNT_ID=acct_…`,
 `PAYMENT_LIVE_ENABLED=false`. Point de notification : `https://<domaine>/api/webhooks/stripe`. Sur la préproduction,
 l'exception d'accès limitée à cette route est prête : `docker/compose.preprod-stripe-webhook.yml` (non activée).
+Le 2026-12-21, après validation du propriétaire : l'éditeur est de nouveau nommé (« édité par {{legalName}} », EURL, siège
+à Villeneuve-d'Ascq, sans rue ni code postal) et HELIOSTORES présenté comme nom commercial de THYSENS
+(`private/legal-2026-12-21/`, version précédente `mentions-legales.avant.md`, `apply.sql`).
